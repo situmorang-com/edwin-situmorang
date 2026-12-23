@@ -2,7 +2,7 @@
 # Frontend (SvelteKit) + Backend (Express) in one container
 
 # Stage 1: Build Frontend
-FROM node:20-alpine AS frontend-builder
+FROM node:24.24.0-alpine AS frontend-builder
 
 WORKDIR /frontend
 COPY frontend/package*.json ./
@@ -19,7 +19,7 @@ ENV VITE_API_URL=$VITE_API_URL
 RUN npm run build
 
 # Stage 2: Production - Backend + Nginx + Frontend
-FROM node:20-alpine
+FROM node:24.24.0-alpine
 
 # Install nginx, supervisor, and curl for healthcheck
 RUN apk add --no-cache nginx supervisor curl
